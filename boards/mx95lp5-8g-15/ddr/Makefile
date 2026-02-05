@@ -1,0 +1,4 @@
+DDR_CONFIG ?= MIMX95_LPDDR5_EVK_15X15_4266MTS_FW2024.09_timing
+OBJS  += $(OUT)/$(DDR_CONFIG).o
+
+VPATH += boards/mx95lp5-8g-15/ddr
