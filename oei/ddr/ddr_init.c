@@ -295,6 +295,14 @@ int Ddrc_Init(struct dram_timing_info *dtiming, uint32_t img_id)
 
         /** Sign collected training data */
         Ddr_Training_Data_Sign(img_id);
+
+        /* Mark: new training done, notify U-Boot to save to flash */
+        *(volatile uint32_t *)(QB_STATE_SAVE_ADDR - 8) = 0xDEADBEEFU;
+    }
+    else
+    {
+        /* QuickBoot succeeded, no new training, clear the flag */
+        *(volatile uint32_t *)(QB_STATE_SAVE_ADDR - 8) = 0x0U;
     }
 #endif
 
